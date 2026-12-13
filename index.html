@@ -1,127 +1,15 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="theme-color" content="#111827" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#11192b" />
     <title>SaraChat</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261213" />
   </head>
   <body>
-    <div class="phone-shell">
-      <div class="statusbar" aria-label="Phone status">
-        <time>10:29 AM</time>
-        <div class="status-icons"><span class="signal">5G</span><span class="wifi">≋</span><span class="battery">73</span></div>
-      </div>
-      <header class="topbar">
-        <div class="top-spacer"></div>
-        <nav class="top-actions" aria-label="Top actions">
-          <button class="top-action search" aria-label="Search">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
-          </button>
-          <button class="top-action add" aria-label="Create room">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
-          </button>
-          <button class="top-action trophy" aria-label="Ranking">
-            <svg viewBox="0 0 24 24"><path d="M7 4h10v3c0 4-2 7-5 7S7 11 7 7V4z"></path><path d="M7 6H3v2c0 3 2 5 5 5M17 6h4v2c0 3-2 5-5 5M12 14v4M8 20h8"></path></svg>
-          </button>
-        </nav>
-      </header>
-
-      <main>
-        <div class="title-row">
-          <span class="title-muted">Related</span>
-          <strong>Room</strong>
-          <span class="title-line"></span>
-        </div>
-
-        <section class="promo-banner" aria-label="Featured event">
-          <div class="promo-coins"><i></i><i></i><i></i><i></i></div>
-          <div class="promo-crown">♛</div>
-          <div class="promo-emblems"><b>SSS</b><b>SS</b></div>
-          <h1>Coin Seller</h1>
-          <div class="promo-rays"></div>
-        </section>
-
-        <section class="filter-row">
-          <button class="filter hot active">★ <span>Hot</span></button>
-          <button class="filter country"> <i class="flag bd"></i><span>BD</span></button>
-          <button class="filter country"> <i class="flag pk"></i><span>Pakistan</span></button>
-          <button class="filter country"> <i class="flag id"></i><span>Indon</span></button>
-          <button class="filter-menu" aria-label="More countries">⌄</button>
-        </section>
-
-        <section class="category-row">
-          <button class="category active">All</button>
-          <button class="category">Chat</button>
-          <button class="category">Sing</button>
-          <button class="category">Family</button>
-          <button class="category">Friends</button>
-          <button class="category-grid" aria-label="Grid view">
-            <i></i><i></i><i></i><i></i>
-          </button>
-        </section>
-
-        <section class="feature-row">
-          <article class="feature-card ranking">
-            <div class="feature-top">
-              <div class="mini-avatars">
-                <span style="--img:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80')"></span>
-                <span style="--img:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=80&q=80')"></span>
-              </div>
-            </div>
-            <div class="feature-label"><span>★</span> Ranking</div>
-          </article>
-
-          <article class="feature-card cp">
-            <div class="feature-top">
-              <div class="cp-avatars">
-                <span style="--img:url('https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=80&q=80')"></span>
-                <span style="--img:url('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=80&q=80')"></span>
-              </div>
-            </div>
-            <div class="feature-label"><span>♕</span> CP</div>
-          </article>
-        </section>
-
-        <section class="room-grid" id="roomGrid">
-          <article class="room-card" data-name="Hesa">
-            <div class="room-bg portrait portrait-woman"></div>
-            <div class="royal-frame"><span></span><b>ID 3337333</b></div>
-            <div class="room-badges"><span class="mic">♩</span><span class="votes"><i>♟</i>1500</span></div>
-            <div class="room-footer"><div class="seat"><span>9</span></div><div><strong>Hesa</strong></div></div>
-          </article>
-
-          <article class="room-card" data-name="Salman Khan">
-            <div class="room-bg portrait portrait-man"></div>
-            <div class="silver-frame"><span></span><b>ID 480000</b></div>
-            <div class="room-badges"><span class="pak">🇵🇰</span><span class="mic">♩</span><span class="votes"><i>♟</i>1196</span></div>
-            <div class="room-footer"><div class="seat"><span>10</span></div><div><strong>Salman Khan</strong></div></div>
-          </article>
-
-          <article class="room-card" data-name="janda">
-            <div class="room-bg art-bg"></div>
-            <div class="drawing">JANDA</div>
-            <div class="room-badges"><span class="mic">♩</span><span class="votes"><i>♟</i>887</span></div>
-            <div class="room-footer"><div class="seat"><span>2</span></div><div><strong>janda</strong></div></div>
-          </article>
-
-          <article class="room-card" data-name="Manager">
-            <div class="room-bg portrait portrait-suit"></div>
-            <div class="gold-frame"><b>ID 450000</b></div>
-            <div class="room-badges"><span class="pak">🇵🇰</span><span class="mic">♩</span><span class="votes"><i>♟</i>864</span></div>
-            <div class="room-footer"><div class="seat"><span>5</span></div><div><strong>Manager</strong></div></div>
-          </article>
-        </section>
-      </main>
-
-      <nav class="bottom-nav" aria-label="Primary navigation">
-        <button class="nav-item active"><span class="nav-game nav-chat"></span><strong>SaraChat</strong></button>
-        <button class="nav-item"><span class="nav-game nav-controller"></span><strong>Games</strong></button>
-        <button class="nav-item"><span class="nav-game nav-moment"></span><strong>Moments</strong></button>
-        <button class="nav-item"><span class="nav-game nav-message"></span><strong>Messages</strong><i class="badge">1</i></button>
-        <button class="nav-item"><span class="nav-game nav-me"></span><strong>Me</strong></button>
-      </nav>
-    </div>
+    <main class="app">
+      <img class="reference-screen" src="./screenshot.jpg?v=20261213" alt="SaraChat room screen" />
+    </main>
   </body>
 </html>
