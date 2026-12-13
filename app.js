@@ -369,6 +369,7 @@ document.querySelector(".profile-settings")?.addEventListener("click", () => ope
     <label>Language<select><option>English</option><option>বাংলা</option></select></label>
     <label>Notification<select><option>All notifications</option><option>Mentions only</option><option>Off</option></select></label>
     <button class="signup-button" id="openPrivacyFromSettings">Privacy & Security</button>
+    <button class="signup-button" id="openSupportFromSettings">Customer Service</button>
   </div>
 `));
 
@@ -507,6 +508,15 @@ musicPicker.addEventListener("change", () => {
 });
 
 sheet.addEventListener("click", (event) => {
+  if (event.target.id === "openSupportFromSettings") {
+    openSheet("Customer Service", `
+      <div class="menu-list">
+        <button data-action="chat-cs">Chat with support</button>
+        <button data-action="report-cs">Report a problem</button>
+        <button data-action="faq-cs">FAQ & account help</button>
+      </div>
+    `);
+  }
   if (event.target.closest("#pickMusic")) musicPicker.click();
   if (event.target.closest("#toggleMusic")) {
     if (roomAudio.paused) roomAudio.play();
