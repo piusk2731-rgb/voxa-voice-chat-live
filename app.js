@@ -189,8 +189,6 @@ document.querySelector("#shareButton").addEventListener("click", async () => {
   showToast("Room link copied");
 });
 
-document.querySelector(".edit-profile")?.addEventListener("click", () => openSheet("Edit Profile", `<div class="settings-list"><label>Name<input value="Pius" /></label><label>Bio<input placeholder="About me" /></label></div>`));
-
 sheet.addEventListener("click", (event) => {
   const action = event.target.closest("[data-action]")?.dataset.action;
   const gift = event.target.closest("[data-gift]")?.dataset.gift;
@@ -215,7 +213,14 @@ signupForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = document.querySelector("#signupName").value.trim();
   const email = document.querySelector("#signupEmail").value.trim();
-  if (!name || !email) return;
+  if (!name || !email) {
+    showToast("Name and Gmail are required");
+    return;
+  }
+  if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+    showToast("Please enter a valid Gmail address");
+    return;
+  }
   const account = { name, email, id: String(Math.floor(100000 + Math.random() * 900000)) };
   localStorage.setItem("sarachat-account", JSON.stringify(account));
   applyAccount(account);
@@ -226,34 +231,103 @@ signupForm.addEventListener("submit", (event) => {
 document.querySelector("#gmailButton").addEventListener("click", () => {
   const emailInput = document.querySelector("#signupEmail");
   emailInput.focus();
-  emailInput.click();
-  showToast("Choose or enter your Gmail account");
+  emailInput.setAttribute("type", "email");
+  showToast("Enter or choose your Gmail address");
 });
 
 function applyAccount(account) {
-  const profileName = document.querySelector(".profile-hero h2");
-  const profileId = document.querySelector(".profile-hero p");
+  const profileName = document.querySelector("#profileName");
+  const profileId = document.querySelector("#profileId");
+  const profileEmail = document.querySelector("#profileEmail");
   if (profileName) profileName.textContent = account.name;
   if (profileId) profileId.textContent = `ID: ${account.id}`;
+  if (profileEmail) profileEmail.textContent = account.email;
   const profileSettings = document.querySelector(".profile-avatar");
   if (profileSettings) profileSettings.title = account.email;
 }
 
 if (savedAccount) applyAccount(savedAccount);
 
+const profilePhotoPicker = document.querySelector("#profilePhotoPicker");
+document.querySelector("#profileAvatarButton")?.addEventListener("click", () => profilePhotoPicker.click());
+profilePhotoPicker.addEventListener("change", () => {
+  const file = profilePhotoPicker.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const avatar = document.querySelector("#profileAvatarButton");
+    avatar.innerHTML = `<img class="profile-avatar-image" src="${reader.result}" alt="Profile photo" />`;
+    localStorage.setItem("sarachat-profile-photo", reader.result);
+    showToast("Profile photo updated");
+  };
+  reader.readAsDataURL(file);
+});
+const savedPhoto = localStorage.getItem("sarachat-profile-photo");
+if (savedPhoto) document.querySelector("#profileAvatarButton")?.insertAdjacentHTML("beforeend", `<img class="profile-avatar-image" src="${savedPhoto}" alt="Profile photo" />`);
+
+document.querySelector("#profileWallet")?.addEventListener("click", () => openSheet("Wallet & Coins", `
+  <div class="settings-list">
+    <div class="wallet-card"><small>Available coins</small><b>1,240</b></div>
+    <button class="signup-button">Buy coins</button>
+  </div>
+`));
+document.querySelector("#profileMoments")?.addEventListener("click", () => showPage("moments"));
+document.querySelector("#profileRooms")?.addEventListener("click", () => openSheet("My Rooms", `<div class="menu-list"><button data-action="open-room" data-room="Hesa">Hesa</button><button data-action="open-room" data-room="Janda">Janda</button></div>`));
+document.querySelector("#profilePrivacy")?.addEventListener("click", () => openSheet("Privacy & Security", `
+  <div class="settings-list">
+    <label class="switch-row"><span>Private profile</span><input type="checkbox" /></label>
+    <label class="switch-row"><span>Hide online status</span><input type="checkbox" /></label>
+    <button class="signup-button">Change Gmail password</button>
+  </div>
+`));
+document.querySelector("#profileBlocked")?.addEventListener("click", () => openSheet("Blocked Users", `<div class="menu-list"><button>No blocked users</button></div>`));
+document.querySelector("#profileLogout")?.addEventListener("click", () => {
+  localStorage.removeItem("sarachat-account");
+  closeSheet();
+  document.querySelector("#signupName").value = "";
+  document.querySelector("#signupEmail").value = "";
+  authScreen.classList.remove("hidden");
+  showPage("home");
+  showToast("Logged out");
+});
+
+document.querySelector(".profile-settings")?.addEventListener("click", () => openSheet("Account Settings", `
+  <div class="settings-list">
+    <label>Language<select><option>English</option><option>বাংলা</option></select></label>
+    <label>Notification<select><option>All notifications</option><option>Mentions only</option><option>Off</option></select></label>
+    <button class="signup-button" id="openPrivacyFromSettings">Privacy & Security</button>
+  </div>
+`));
+
+document.querySelectorAll(".moment-card footer button").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.textContent.includes("♡")) {
+      const count = button.querySelector("span");
+      if (count) count.textContent = String(Number(count.textContent) + 1);
+    } else {
+      showToast("Moment action opened");
+    }
+  });
+});
+
 document.querySelector(".edit-profile")?.addEventListener("click", () => {
   const account = JSON.parse(localStorage.getItem("sarachat-account") || "null") || { name:"Pius", email:"", id:"731421" };
   openSheet("Edit Profile", `
     <div class="settings-list">
       <label>Display name<input id="profileNameInput" value="${escapeHtml(account.name)}" maxlength="30" /></label>
-      <label>Gmail<input type="email" value="${escapeHtml(account.email)}" autocomplete="email" /></label>
+      <label>Gmail<input id="profileEmailInput" type="email" value="${escapeHtml(account.email)}" autocomplete="email" /></label>
       <button class="signup-button" id="saveProfile" style="margin-top:8px">Save changes</button>
     </div>
   `);
   document.querySelector("#saveProfile").addEventListener("click", () => {
     const name = document.querySelector("#profileNameInput").value.trim();
+    const email = document.querySelector("#profileEmailInput").value.trim();
     if (!name) return;
-    const updated = { ...account, name };
+    if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+      showToast("A valid Gmail address is required");
+      return;
+    }
+    const updated = { ...account, name, email };
     localStorage.setItem("sarachat-account", JSON.stringify(updated));
     applyAccount(updated);
     closeSheet();
@@ -321,6 +395,11 @@ sheet.addEventListener("click", (event) => {
   if (event.target.closest("#toggleMusic")) {
     if (roomAudio.paused) roomAudio.play();
     else roomAudio.pause();
+  }
+  const roomButton = event.target.closest("[data-action='open-room']");
+  if (roomButton) {
+    closeSheet();
+    openRoom(roomButton.dataset.room);
   }
 });
 

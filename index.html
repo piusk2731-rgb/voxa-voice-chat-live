@@ -50,11 +50,20 @@
           <button class="profile-settings">⚙</button>
         </header>
         <div class="profile-hero">
-          <div class="profile-avatar"></div>
-          <h2>Pius</h2>
-          <p>ID: 731421</p>
+          <button class="profile-avatar" id="profileAvatarButton" aria-label="Change profile photo"></button>
+          <h2 id="profileName">Pius</h2>
+          <p id="profileId">ID: 731421</p>
+          <p class="profile-email" id="profileEmail"></p>
           <div class="profile-stats"><span><b>12</b><small>Followers</small></span><span><b>38</b><small>Following</small></span><span><b>5</b><small>Level</small></span></div>
           <button class="edit-profile">Edit Profile</button>
+          <div class="profile-menu">
+            <button id="profileWallet"><span>🪙</span><b>Wallet & Coins</b><i>›</i></button>
+            <button id="profileMoments"><span>◆</span><b>My Moments</b><i>›</i></button>
+            <button id="profileRooms"><span>▥</span><b>My Rooms</b><i>›</i></button>
+            <button id="profilePrivacy"><span>🔒</span><b>Privacy & Security</b><i>›</i></button>
+            <button id="profileBlocked"><span>🚫</span><b>Blocked Users</b><i>›</i></button>
+            <button id="profileLogout" class="danger"><span>↪</span><b>Log Out</b><i>›</i></button>
+          </div>
         </div>
       </section>
 
@@ -110,6 +119,7 @@
       </section>
 
       <input id="musicPicker" type="file" accept="audio/*" hidden />
+      <input id="profilePhotoPicker" type="file" accept="image/*" hidden />
       <audio id="roomAudio" preload="metadata"></audio>
 
       <aside class="sheet" id="sheet">
