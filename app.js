@@ -16,24 +16,15 @@ const connectionStatus = document.querySelector(".connection-status");
 const toast = document.querySelector("#toast");
 const audioContainer = document.querySelector("#audioContainer");
 
-const peerId = crypto.randomUUID();
-let socket;
+let peer;
 let localStream;
 let roomId = "";
 let displayName = "";
 let muted = false;
-const peerConnections = new Map();
+const connections = new Map();
 const peerNames = new Map();
 
-const rtcConfig = {
-  iceServers: [
-    { urls: "stun:stun.l.google.com:19302" },
-    { urls: "stun:stun1.l.google.com:19302" }
-  ]
-};
-
 nameInput.value = localStorage.getItem("voxa-name") || "";
-
 const urlRoom = new URLSearchParams(location.search).get("room");
 if (urlRoom) roomInput.value = urlRoom.slice(0, 24);
 
@@ -47,6 +38,16 @@ function showToast(message) {
   toast.classList.add("show");
   clearTimeout(showToast.timer);
   showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function safeRoom(value) {
+  return value.trim().toLower().replace(/[^a-z0-9-]/gi, "-").replace(/^-+|-+$/g, "").slice(0, 24);
+}
+
+function escapeHtml(value) {
+  const element = document.createElement("span");
+  element.textContent = value;
+  return element.innerHTML;
 }
 
 function addParticipant(id, name, isLocal = false) {
@@ -65,20 +66,36 @@ function removeParticipant(id) {
   peerNames.delete(id);
   document.querySelector(`[data-peer="${CSS.escape(id)}"]`)?.remove();
   document.querySelector(`[data-audio="${CSS.escape(id)}"]`)?.remove();
-  peerConnections.get(id)?.close();
-  peerConnections.delete(id);
+  connections.get(id)?.close();
+  connections.delete(id);
 }
 
-function escapeHtml(value) {
-  const element = document.createElement("span");
-  element.textContent = value;
-  return element.innerHTML;
+function setupConnection(connection) {
+  connections.set(connection.peer, connection);
+
+  connection.on("stream", (remoteStream) => {
+    let audio = document.querySelector(`[data-audio="${CSS.escape(connection.peer)}"]`);
+    if (!audio) {
+      audio = document.createElement("audio");
+      audio.dataset.audio = connection.peer;
+      audio.autoplay = true;
+      audioContainer.appendChild(audio);
+    }
+    audio.srcObject = remoteStream;
+  });
+
+  connection.on("data", (data) => {
+    if (data?.type === "name") addParticipant(connection.peer, data.name);
+  });
+
+  connection.on("close", () => removeParticipant(connection.peer));
+  connection.on("error", () => removeParticipant(connection.peer));
+  connection.send({ type: "name", name: displayName });
 }
 
 async function joinRoom() {
   displayName = nameInput.value.trim() || "Guest";
-  roomId = roomInput.value.trim().toLower();
-  roomId = roomId.replace(/[^a-z0-9-]/gi, "-").slice(0, 24);
+  roomId = safeRoom(roomInput.value);
   if (!roomId) {
     showToast("রুম কোড দিন");
     roomInput.focus();
@@ -91,7 +108,7 @@ async function joinRoom() {
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       video: false
     });
-  } catch (error) {
+  } catch {
     joinButton.disabled = false;
     showToast("মাইক্রোফোনের অনুমতি দিন");
     return;
@@ -101,99 +118,72 @@ async function joinRoom() {
   roomTitle.textContent = roomId;
   joinCard.classList.add("hidden");
   roomCard.classList.remove("hidden");
-  addParticipant(peerId, displayName, true);
-
-  const protocol = location.protocol === "https:" ? "wss:" : "ws:";
-  socket = new WebSocket(`${protocol}//${location.host}`);
-
-  socket.addEventListener("open", () => {
-    connectionStatus.classList.add("online");
-    connectionText.textContent = "Connected";
-    socket.send(JSON.stringify({ type: "join", roomId, peerId, name: displayName }));
-  });
-
-  socket.addEventListener("close", () => {
-    connectionStatus.classList.remove("online");
-    connectionText.textContent = "Offline";
-  });
-
-  socket.addEventListener("message", async (event) => {
-    const message = JSON.parse(event.data);
-    if (message.type === "joined") {
-      for (const peer of message.peers) {
-        addParticipant(peer.peerId, peer.name);
-        await createOffer(peer.peerId);
-      }
-    }
-    if (message.type === "peer-joined") addParticipant(message.peerId, message.name);
-    if (message.type === "peer-left") removeParticipant(message.peerId);
-    if (message.type === "offer") await receiveOffer(message);
-    if (message.type === "answer") await receiveAnswer(message);
-    if (message.type === "ice-candidate") await receiveIce(message);
-  });
-
+  addParticipant("local", displayName, true);
+  connectionStatus.classList.add("online");
+  connectionText.textContent = "Connected";
   history.replaceState({}, "", `?room=${encodeURIComponent(roomId)}`);
+
+  const hostId = `voxa-host-${roomId}`;
+  startPeer(hostId);
 }
 
-function createConnection(targetId) {
-  if (peerConnections.has(targetId)) return peerConnections.get(targetId);
-  const connection = new RTCPeerConnection(rtcConfig);
-  peerConnections.set(targetId, connection);
+function startPeer(hostId) {
+  peer = new Peer(hostId, {
+    config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
+  });
 
-  localStream.getTracks().forEach((track) => connection.addTrack(track, localStream));
+  peer.on("open", () => {
+    showToast("আপনি রুমের হোস্ট");
+  });
 
-  connection.onicecandidate = ({ candidate }) => {
-    if (candidate) socket.send(JSON.stringify({
-      type: "ice-candidate",
-      target: targetId,
-      candidate
-    }));
-  };
+  peer.on("call", (call) => {
+    call.answer(localStream);
+  });
 
-  connection.ontrack = ({ streams }) => {
-    let audio = document.querySelector(`[data-audio="${CSS.escape(targetId)}"]`);
-    if (!audio) {
-      audio = document.createElement("audio");
-      audio.dataset.audio = targetId;
-      audio.autoplay = true;
-      audioContainer.appendChild(audio);
+  peer.on("connection", (connection) => {
+    setupConnection(connection);
+    connection.on("open", () => connection.send({ type: "name", name: displayName }));
+  });
+
+  peer.on("error", (error) => {
+    if (error.type === "unavailable-id") {
+      peer.destroy();
+      joinAsGuest(hostId);
+    } else if (error.type !== "peer-unavailable") {
+      showToast("সংযোগে সমস্যা হচ্ছে");
     }
-    audio.srcObject = streams[0];
-  };
+  });
+}
 
-  connection.onconnectionstatechange = () => {
-    if (["failed", "closed", "disconnected"].includes(connection.connectionState)) {
-      removeParticipant(targetId);
+function joinAsGuest(hostId) {
+  peer = new Peer({
+    config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] }
+  });
+
+  peer.on("open", (guestId) => {
+    const connection = peer.connect(hostId, { reliable: true });
+    connection.on("open", () => {
+      setupConnection(connection);
+      connection.send({ type: "name", name: displayName });
+    });
+
+    const call = peer.call(hostId, localStream);
+    if (call) {
+      call.on("stream", (remoteStream) => {
+        let audio = document.querySelector(`[data-audio="${CSS.escape(hostId)}"]`);
+        if (!audio) {
+          audio = document.createElement("audio");
+          audio.dataset.audio = hostId;
+          audio.autoplay = true;
+          audioContainer.appendChild(audio);
+        }
+        audio.srcObject = remoteStream;
+      });
     }
-  };
-  return connection;
-}
+  });
 
-async function createOffer(targetId) {
-  const connection = createConnection(targetId);
-  const offer = await connection.createOffer();
-  await connection.setLocalDescription(offer);
-  socket.send(JSON.stringify({ type: "offer", target: targetId, offer }));
-}
-
-async function receiveOffer(message) {
-  const connection = createConnection(message.sender);
-  await connection.setRemoteDescription(message.offer);
-  const answer = await connection.createAnswer();
-  await connection.setLocalDescription(answer);
-  socket.send(JSON.stringify({ type: "answer", target: message.sender, answer }));
-}
-
-async function receiveAnswer(message) {
-  const connection = peerConnections.get(message.sender);
-  if (connection) await connection.setRemoteDescription(message.answer);
-}
-
-async function receiveIce(message) {
-  const connection = peerConnections.get(message.sender);
-  if (connection && message.candidate) {
-    await connection.addIceCandidate(message.candidate);
-  }
+  peer.on("call", (call) => call.answer(localStream));
+  peer.on("error", () => showToast("হোস্ট এখনও অনলাইনে নেই"));
 }
 
 joinButton.addEventListener("click", joinRoom);
@@ -210,19 +200,16 @@ muteButton.addEventListener("click", () => {
 });
 
 speakerButton.addEventListener("click", () => {
-  document.querySelectorAll("audio").forEach((audio) => {
-    audio.muted = !audio.muted;
-  });
+  document.querySelectorAll("audio").forEach((audio) => { audio.muted = !audio.muted; });
   speakerButton.classList.toggle("active");
-  showToast(audioContainer.querySelector("audio")?.muted ? "Speaker muted" : "Speaker on");
+  showToast("Speaker toggle");
 });
 
 leaveButton.addEventListener("click", () => {
-  socket?.close();
-  peerConnections.forEach((connection) => connection.close());
-  peerConnections.clear();
+  peer?.destroy();
   localStream?.getTracks().forEach((track) => track.stop());
   participants.replaceChildren();
+  audioContainer.replaceChildren();
   roomCard.classList.add("hidden");
   joinCard.classList.remove("hidden");
   joinButton.disabled = false;
@@ -233,6 +220,10 @@ leaveButton.addEventListener("click", () => {
 
 copyInvite.addEventListener("click", async () => {
   const invite = `${location.origin}${location.pathname}?room=${encodeURIComponent(roomId)}`;
-  await navigator.clipboard.writeText(invite);
+  try {
+    await navigator.clipboard.writeText(invite);
+  } catch {
+    window.prompt("Invite link", invite);
+  }
   showToast("Invite link copied");
 });
