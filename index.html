@@ -2,80 +2,122 @@
 <html lang="bn">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Voxa - Voice Chat</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%237567dc%22/><path d=%22M20 32v0M27 22v20M37 16v32M44 25v14%22 stroke=%22white%22 stroke-width=%224%22 stroke-linecap=%22round%22/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <title>SaraChat</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="background-glow glow-one"></div>
-    <div class="background-glow glow-two"></div>
-
-    <main class="app-shell">
+    <div class="phone-shell">
       <header class="topbar">
-        <div class="brand">
-          <div class="brand-mark">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <span>VOXA</span>
-        </div>
-        <div class="connection-status"><i></i><span id="connectionText">Offline</span></div>
+        <div class="top-spacer"></div>
+        <nav class="top-actions" aria-label="Top actions">
+          <button class="top-action search" aria-label="Search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+          </button>
+          <button class="top-action add" aria-label="Create room">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+          </button>
+          <button class="top-action trophy" aria-label="Ranking">
+            <svg viewBox="0 0 24 24"><path d="M7 4h10v3c0 4-2 7-5 7S7 11 7 7V4z"></path><path d="M7 6H3v2c0 3 2 5 5 5M17 6h4v2c0 3-2 5-5 5M12 14v4M8 20h8"></path></svg>
+          </button>
+        </nav>
       </header>
 
-      <section class="join-card" id="joinCard">
-        <div class="join-heading">
-          <div>
-            <p class="eyebrow">VOICE ROOM</p>
-            <h1>একটি রুমে যোগ দিন</h1>
-          </div>
+      <main>
+        <div class="title-row">
+          <span class="title-muted">Related</span>
+          <strong>Room</strong>
+          <span class="title-line"></span>
         </div>
 
-        <label for="nameInput">আপনার নাম</label>
-        <input id="nameInput" type="text" maxlength="30" placeholder="যেমন: Pius" autocomplete="name" />
+        <section class="promo-banner" aria-label="Featured event">
+          <div class="promo-coins"><i></i><i></i><i></i><i></i></div>
+          <div class="promo-crown">♛</div>
+          <div class="promo-emblems"><b>SSS</b><b>SS</b></div>
+          <h1>Coin Seller</h1>
+          <div class="promo-rays"></div>
+        </section>
 
-        <label for="roomInput">রুম কোড</label>
-        <div class="room-row">
-          <input id="roomInput" type="text" maxlength="24" placeholder="friends-room" />
-          <button class="icon-button" id="randomRoom" title="র্যান্ডম রুম" aria-label="র্যান্ডম রুম">⌘</button>
-        </div>
+        <section class="filter-row">
+          <button class="filter hot active">★ <span>Hot</span></button>
+          <button class="filter country"> <i class="flag bd"></i><span>BD</span></button>
+          <button class="filter country"> <i class="flag pk"></i><span>Pakistan</span></button>
+          <button class="filter country"> <i class="flag id"></i><span>Indon</span></button>
+          <button class="filter-menu" aria-label="More countries">⌄</button>
+        </section>
 
-        <button class="primary-button" id="joinButton">
-          <span>রুমে প্রবেশ করুন</span>
-          <b>→</b>
-        </button>
-      </section>
-
-      <section class="room-card hidden" id="roomCard">
-        <div class="room-header">
-          <div>
-            <p class="eyebrow">LIVE ROOM</p>
-            <h2 id="roomTitle">friends-room</h2>
-          </div>
-          <button class="copy-button" id="copyInvite">Invite</button>
-        </div>
-
-        <div class="participants" id="participants"></div>
-
-        <div class="call-controls">
-          <button class="control-button" id="muteButton" aria-label="Mute">
-            <span class="control-icon" id="micIcon">🎙</span>
-            <small id="muteLabel">Mute</small>
+        <section class="category-row">
+          <button class="category active">All</button>
+          <button class="category">Chat</button>
+          <button class="category">Sing</button>
+          <button class="category">Family</button>
+          <button class="category">Friends</button>
+          <button class="category-grid" aria-label="Grid view">
+            <i></i><i></i><i></i><i></i>
           </button>
-          <button class="control-button danger" id="leaveButton" aria-label="Leave">
-            <span class="control-icon">☎</span>
-            <small>Leave</small>
-          </button>
-          <button class="control-button" id="speakerButton" aria-label="Speaker">
-            <span class="control-icon" id="speakerIcon">🔊</span>
-            <small>Speaker</small>
-          </button>
-        </div>
-      </section>
-    </main>
+        </section>
 
-    <div class="toast" id="toast"></div>
-    <div id="audioContainer"></div>
-    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
-    <script src="./app.js"></script>
+        <section class="feature-row">
+          <article class="feature-card ranking">
+            <div class="feature-top">
+              <div class="mini-avatars">
+                <span style="--img:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80')"></span>
+                <span style="--img:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=80&q=80')"></span>
+              </div>
+            </div>
+            <div class="feature-label"><span>★</span> Ranking</div>
+          </article>
+
+          <article class="feature-card cp">
+            <div class="feature-top">
+              <div class="cp-avatars">
+                <span style="--img:url('https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=80&q=80')"></span>
+                <span style="--img:url('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=80&q=80')"></span>
+              </div>
+            </div>
+            <div class="feature-label"><span>♕</span> CP</div>
+          </article>
+        </section>
+
+        <section class="room-grid" id="roomGrid">
+          <article class="room-card" data-name="Hesa">
+            <div class="room-bg" style="--bg:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85')"></div>
+            <div class="royal-frame"><span></span><b>ID 3337333</b></div>
+            <div class="room-badges"><span class="mic">♩</span><span class="votes"><i>♟</i>1500</span></div>
+            <div class="room-footer"><div class="seat"><span>9</span></div><div><strong>Hesa</strong></div></div>
+          </article>
+
+          <article class="room-card" data-name="Salman Khan">
+            <div class="room-bg" style="--bg:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85')"></div>
+            <div class="silver-frame"><span></span><b>ID 480000</b></div>
+            <div class="room-badges"><span class="pak">🇵🇰</span><span class="mic">♩</span><span class="votes"><i>♟</i>1196</span></div>
+            <div class="room-footer"><div class="seat"><span>10</span></div><div><strong>Salman Khan</strong></div></div>
+          </article>
+
+          <article class="room-card" data-name="janda">
+            <div class="room-bg art-bg"></div>
+            <div class="drawing">JANDA</div>
+            <div class="room-badges"><span class="mic">♩</span><span class="votes"><i>♟</i>887</span></div>
+            <div class="room-footer"><div class="seat"><span>2</span></div><div><strong>janda</strong></div></div>
+          </article>
+
+          <article class="room-card" data-name="Manager">
+            <div class="room-bg" style="--bg:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85')"></div>
+            <div class="gold-frame"><b>ID 450000</b></div>
+            <div class="room-badges"><span class="pak">🇵🇰</span><span class="mic">♩</span><span class="votes"><i>♟</i>864</span></div>
+            <div class="room-footer"><div class="seat"><span>5</span></div><div><strong>Manager</strong></div></div>
+          </article>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="nav-item active"><span class="nav-game nav-chat"></span><strong>SaraChat</strong></button>
+        <button class="nav-item"><span class="nav-game nav-controller"></span><strong>Games</strong></button>
+        <button class="nav-item"><span class="nav-game nav-moment"></span><strong>Moments</strong></button>
+        <button class="nav-item"><span class="nav-game nav-message"></span><strong>Messages</strong><i class="badge">1</i></button>
+        <button class="nav-item"><span class="nav-game nav-me"></span><strong>Me</strong></button>
+      </nav>
+    </div>
   </body>
 </html>
