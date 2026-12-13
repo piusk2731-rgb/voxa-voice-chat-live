@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voxa - Voice Chat</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%237567dc%22/><path d=%22M20 32v0M27 22v20M37 16v32M44 25v14%22 stroke=%22white%22 stroke-width=%224%22 stroke-linecap=%22round%22/></svg>" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span>VOXA</span>
+        </div>
+        <div class="connection-status"><i></i><span id="connectionText">Offline</span></div>
+      </header>
+
+      <section class="join-card" id="joinCard">
+        <div class="join-heading">
+          <div>
+            <p class="eyebrow">VOICE ROOM</p>
+            <h1>একটি রুমে যোগ দিন</h1>
+          </div>
+        </div>
+
+        <label for="nameInput">আপনার নাম</label>
+        <input id="nameInput" type="text" maxlength="30" placeholder="যেমন: Pius" autocomplete="name" />
+
+        <label for="roomInput">রুম কোড</label>
+        <div class="room-row">
+          <input id="roomInput" type="text" maxlength="24" placeholder="friends-room" />
+          <button class="icon-button" id="randomRoom" title="র্যান্ডম রুম" aria-label="র্যান্ডম রুম">⌘</button>
+        </div>
+
+        <button class="primary-button" id="joinButton">
+          <span>রুমে প্রবেশ করুন</span>
+          <b>→</b>
+        </button>
+      </section>
+
+      <section class="room-card hidden" id="roomCard">
+        <div class="room-header">
+          <div>
+            <p class="eyebrow">LIVE ROOM</p>
+            <h2 id="roomTitle">friends-room</h2>
+          </div>
+          <button class="copy-button" id="copyInvite">Invite</button>
+        </div>
+
+        <div class="participants" id="participants"></div>
+
+        <div class="call-controls">
+          <button class="control-button" id="muteButton" aria-label="Mute">
+            <span class="control-icon" id="micIcon">🎙</span>
+            <small id="muteLabel">Mute</small>
+          </button>
+          <button class="control-button danger" id="leaveButton" aria-label="Leave">
+            <span class="control-icon">☎</span>
+            <small>Leave</small>
+          </button>
+          <button class="control-button" id="speakerButton" aria-label="Speaker">
+            <span class="control-icon" id="speakerIcon">🔊</span>
+            <small>Speaker</small>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <div id="audioContainer"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
