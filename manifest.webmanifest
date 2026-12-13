@@ -1,0 +1,19 @@
+{
+  "name": "SaraChat",
+  "short_name": "SaraChat",
+  "description": "Realtime voice chat rooms",
+  "start_url": "/voxa-voice-chat-live/",
+  "scope": "/voxa-voice-chat-live/",
+  "display": "standalone",
+  "background_color": "#10182a",
+  "theme_color": "#17243d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

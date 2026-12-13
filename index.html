@@ -2,160 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <meta name="theme-color" content="#11192b" />
+    <link rel="icon" type="image/svg+xml" href="/voxa-voice-chat-live/icon.svg" />
+    <link rel="manifest" href="/voxa-voice-chat-live/manifest.webmanifest" />
+    <meta name="theme-color" content="#17243d" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>SaraChat</title>
-    <link rel="stylesheet" href="./styles.css?v=202612130804" />
+    <script type="module" crossorigin src="/voxa-voice-chat-live/assets/index-DM_y1AtX.js"></script>
+    <link rel="stylesheet" crossorigin href="/voxa-voice-chat-live/assets/index-Ckrpqiv0.css">
   </head>
   <body>
-    <main class="phone">
-      <section class="page home-page active" id="homePage">
-        <img class="reference-image" src="./screenshot.jpg?v=20261213" alt="SaraChat room" />
-        <button class="room-hotspot hesa" data-room="Hesa" aria-label="Open Hesa room"></button>
-        <button class="room-hotspot salman" data-room="Salman Khan" aria-label="Open Salman Khan room"></button>
-        <button class="room-hotspot janda" data-room="Janda" aria-label="Open Janda room"></button>
-        <button class="room-hotspot manager" data-room="Manager" aria-label="Open Manager room"></button>
-      </section>
-
-      <section class="page discover-page" id="discoverPage">
-        <header class="page-header"><button class="back-button" data-home>‹</button><h1>Discover</h1></header>
-        <div class="search-box"><span>⌕</span><input placeholder="Search rooms and people" /></div>
-        <div class="discover-list">
-          <article data-id="3337333"><div class="discover-avatar woman"></div><div><b>Hesa</b><small>ID 3337333 · Popular voice room</small></div><button>Join</button></article>
-          <article data-id="480000"><div class="discover-avatar man"></div><div><b>Salman Khan</b><small>ID 480000 · 5000 listening now</small></div><button>Join</button></article>
-          <article data-id="450000"><div class="discover-avatar suit"></div><div><b>Manager</b><small>ID 450000 · Family & friends</small></div><button>Join</button></article>
-        </div>
-      </section>
-
-      <section class="page moments-page" id="momentsPage">
-        <header class="page-header"><button class="back-button" data-home>‹</button><h1>Moments</h1><button class="add-moment">＋</button></header>
-        <div class="moment-list">
-          <article class="moment-card">
-            <header><div class="moment-avatar woman"></div><div><b>Hesa</b><small>12 min ago</small></div></header>
-            <div class="moment-photo woman"></div>
-            <footer><button>♡ <span>128</span></button><button>💬 <span>24</span></button><button>↗</button></footer>
-          </article>
-          <article class="moment-card">
-            <header><div class="moment-avatar man"></div><div><b>Salman Khan</b><small>1 hour ago</small></div></header>
-            <div class="moment-photo man"></div>
-            <footer><button>♡ <span>96</span></button><button>💬 <span>18</span></button><button>↗</button></footer>
-          </article>
-        </div>
-      </section>
-
-      <section class="page messages-page" id="messagesPage">
-        <header class="page-header"><button class="back-button" data-home>‹</button><h1>Messages</h1><button class="add-moment" id="newMessage">＋</button></header>
-        <div class="message-search"><span>⌕</span><input id="messageSearch" placeholder="Search conversations" /></div>
-        <div class="conversation-list" id="conversationList">
-          <article data-person="Hesa" data-avatar="woman">
-            <div class="conversation-avatar woman"></div>
-            <div><b>Hesa</b><small>Room chat: See you tonight!</small></div>
-            <time>2m</time>
-            <i>2</i>
-          </article>
-          <article data-person="Salman Khan" data-avatar="man">
-            <div class="conversation-avatar man"></div>
-            <div><b>Salman Khan</b><small>Thank you for the gift 🎁</small></div>
-            <time>18m</time>
-          </article>
-          <article data-person="Manager" data-avatar="suit">
-            <div class="conversation-avatar suit"></div>
-            <div><b>Manager</b><small>Welcome to the family room</small></div>
-            <time>1h</time>
-          </article>
-        </div>
-      </section>
-
-      <section class="page profile-page" id="profilePage">
-        <header class="profile-header">
-          <button class="back-button" data-home>‹</button>
-          <h1>Profile</h1>
-          <button class="profile-settings">⚙</button>
-        </header>
-        <div class="profile-top-actions">
-          <button id="profileGift"><span>🎁</span><b>Gift</b></button>
-          <button id="profileWallet"><span>🪙</span><b>Wallet</b></button>
-          <button id="profileHistory"><span>◷</span><b>History</b></button>
-          <button id="profileMedals"><span>🏅</span><b>Medals</b></button>
-          <button id="profileMoments"><span>◆</span><b>Moments</b></button>
-          <button id="profileRooms"><span>▥</span><b>My Rooms</b></button>
-          <button id="profilePrivacy"><span>🔒</span><b>Privacy</b></button>
-          <button id="profileLogout"><span>↪</span><b>Log Out</b></button>
-        </div>
-        <div class="profile-hero">
-          <button class="profile-avatar" id="profileAvatarButton" aria-label="Change profile photo"></button>
-          <h2 id="profileName">Pius</h2>
-          <p id="profileId">ID: 731421</p>
-          <p class="profile-email" id="profileEmail"></p>
-          <p class="profile-location" id="profileLocation">Location not set</p>
-          <div class="profile-stats"><span><b>12</b><small>Followers</small></span><span><b>38</b><small>Following</small></span><span><b>5</b><small>Level</small></span></div>
-          <button class="edit-profile">Edit Profile</button>
-        </div>
-      </section>
-
-      <section class="voice-page" id="voicePage" aria-hidden="true">
-        <header class="voice-header">
-          <button class="voice-back" id="voiceBack">‹</button>
-          <div><small>LIVE ROOM</small><h1 id="voiceTitle">Hesa</h1></div>
-          <button id="voiceMenu" class="voice-menu">⋯</button>
-        </header>
-        <div class="voice-stage">
-          <div class="stage-label">HOST & SPEAKERS</div>
-          <div class="seat-grid" id="seatGrid"></div>
-        </div>
-        <div class="voice-actions">
-          <button id="raiseHand">✋ <span>Raise</span></button>
-          <button id="giftButton">🎁 <span>Gift</span></button>
-          <button id="chatButton">💬 <span>Chat</span></button>
-          <button id="musicButton">🎵 <span>Music</span></button>
-          <button id="shareButton">↗ <span>Share</span></button>
-        </div>
-        <nav class="voice-controls">
-          <button id="micButton"><span>🎙</span><small>Mute</small></button>
-          <button id="speakerButton"><span>🔊</span><small>Speaker</small></button>
-          <button id="settingsButton"><span>⚙</span><small>Settings</small></button>
-          <button id="leaveButton"><span>☎</span><small>Leave</small></button>
-        </nav>
-      </section>
-
-      <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
-        <button class="active" data-page="home"><span class="nav-icon chat">●</span><strong>SaraChat</strong></button>
-        <button data-page="discover"><span class="nav-icon game">◉</span><strong>Discover</strong></button>
-        <button data-page="moments"><span class="nav-icon moments">◆</span><strong>Moments</strong></button>
-        <button data-page="messages"><span class="nav-icon messages">▰</span><strong>Messages</strong></button>
-        <button data-page="profile"><span class="nav-icon profile">●</span><strong>Me</strong></button>
-      </nav>
-
-      <section class="auth-screen" id="authScreen" aria-label="Sign up">
-        <div class="auth-card">
-          <div class="auth-logo">S<span>C</span></div>
-          <h1>Welcome to SaraChat</h1>
-          <p>আপনার Gmail ও নাম দিয়ে শুরু করুন</p>
-          <button class="gmail-button" id="gmailButton" type="button"><b>M</b> Continue with Gmail</button>
-          <form id="signupForm" autocomplete="on">
-            <label>Display name
-              <input id="signupName" name="name" autocomplete="name" placeholder="Enter your name" required />
-            </label>
-            <label>Gmail address
-              <input id="signupEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com" required />
-            </label>
-            <button class="signup-button" type="submit">Join SaraChat</button>
-          </form>
-        </div>
-      </section>
-
-      <input id="musicPicker" type="file" accept="audio/*" hidden />
-      <input id="profilePhotoPicker" type="file" accept="image/*" hidden />
-      <audio id="roomAudio" preload="metadata"></audio>
-
-      <aside class="sheet" id="sheet">
-        <div class="sheet-bar"></div>
-        <header><h2 id="sheetTitle">Menu</h2><button id="closeSheet">×</button></header>
-        <div id="sheetBody"></div>
-      </aside>
-      <div class="overlay" id="overlay"></div>
-      <div class="toast" id="toast"></div>
-    </main>
-    <script src="./app.js?v=202612130804"></script>
+    <div id="root"></div>
   </body>
 </html>

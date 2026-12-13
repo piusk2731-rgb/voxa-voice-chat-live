@@ -1,7 +1,0 @@
-{
-  "name": "voxa-voice-chat",
-  "private": true,
-  "scripts": {
-    "start": "npx serve ."
-  }
-}
