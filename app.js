@@ -314,6 +314,14 @@ document.querySelector("#profileWallet")?.addEventListener("click", () => openSh
     <button class="signup-button">Buy coins</button>
   </div>
 `));
+document.querySelector("#profileGift")?.addEventListener("click", () => openSheet("Send Gift", `
+  <div class="gift-grid">
+    <button data-gift="Rose"><span>🌹</span><b>Rose</b><small>10 coins</small></button>
+    <button data-gift="Crown"><span>👑</span><b>Crown</b><small>50 coins</small></button>
+    <button data-gift="Diamond"><span>💎</span><b>Diamond</b><small>100 coins</small></button>
+    <button data-gift="Car"><span>🚗</span><b>Sports Car</b><small>500 coins</small></button>
+  </div>
+`));
 document.querySelector("#profileMoments")?.addEventListener("click", () => showPage("moments"));
 document.querySelector("#profileRooms")?.addEventListener("click", () => openSheet("My Rooms", `<div class="menu-list"><button data-action="open-room" data-room="Hesa">Hesa</button><button data-action="open-room" data-room="Janda">Janda</button></div>`));
 document.querySelector("#profilePrivacy")?.addEventListener("click", () => openSheet("Privacy & Security", `
