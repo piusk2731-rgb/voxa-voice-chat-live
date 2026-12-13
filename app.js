@@ -221,27 +221,65 @@ signupForm.addEventListener("submit", (event) => {
     showToast("Please enter a valid Gmail address");
     return;
   }
-  const account = { name, email, id: String(Math.floor(100000 + Math.random() * 900000)) };
+  const account = { name, email, id: String(Math.floor(100000 + Math.random() * 900000)), location:"Getting location..." };
   localStorage.setItem("sarachat-account", JSON.stringify(account));
   applyAccount(account);
   authScreen.classList.add("hidden");
   showToast(`Welcome, ${name}`);
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const current = JSON.parse(localStorage.getItem("sarachat-account") || "null") || account;
+        current.location = `${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
+        localStorage.setItem("sarachat-account", JSON.stringify(current));
+        applyAccount(current);
+        showToast("Location added to account");
+      },
+      () => {
+        const current = JSON.parse(localStorage.getItem("sarachat-account") || "null") || account;
+        current.location = "Location permission not granted";
+        localStorage.setItem("sarachat-account", JSON.stringify(current));
+        applyAccount(current);
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
+    );
+  }
 });
 
 document.querySelector("#gmailButton").addEventListener("click", () => {
   const emailInput = document.querySelector("#signupEmail");
   emailInput.focus();
   emailInput.setAttribute("type", "email");
-  showToast("Enter or choose your Gmail address");
+  if ("credentials" in navigator) {
+    navigator.credentials.get({
+      password: true,
+      federated: { providers: ["https://accounts.google.com"] },
+      mediation: "required"
+    }).then((credential) => {
+      if (!credential) {
+        showToast("Choose a Gmail account in the browser");
+        return;
+      }
+      const id = credential.id || "";
+      if (id.includes("@")) {
+        emailInput.value = id;
+        showToast("Gmail account selected");
+      }
+    }).catch(() => showToast("Choose or enter your Gmail address"));
+  } else {
+    showToast("Choose or enter your Gmail address");
+  }
 });
 
 function applyAccount(account) {
   const profileName = document.querySelector("#profileName");
   const profileId = document.querySelector("#profileId");
   const profileEmail = document.querySelector("#profileEmail");
+  const profileLocation = document.querySelector("#profileLocation");
   if (profileName) profileName.textContent = account.name;
   if (profileId) profileId.textContent = `ID: ${account.id}`;
   if (profileEmail) profileEmail.textContent = account.email;
+  if (profileLocation) profileLocation.textContent = account.location || "Location not set";
   const profileSettings = document.querySelector(".profile-avatar");
   if (profileSettings) profileSettings.title = account.email;
 }
