@@ -45,8 +45,34 @@ button {
   box-shadow: 0 0 50px rgba(0,0,0,.55);
 }
 
+.statusbar {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 17px;
+  background: #172033;
+  color: #f7f9ff;
+  font-size: 22px;
+  font-weight: 700;
+}
+.status-icons { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.signal { font-weight: 900; }
+.wifi { font-size: 20px; }
+.battery {
+  width: 38px;
+  height: 19px;
+  border: 2px solid #dbe4f2;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  position: relative;
+}
+.battery::after { content:""; position:absolute; right:-5px; width:3px; height:9px; border-radius:0 2px 2px 0; background:#dbe4f2; }
+
 .topbar {
-  height: 56px;
+  height: 72px;
   display: flex;
   align-items: center;
   padding: 0 20px;
@@ -80,7 +106,7 @@ button {
 
 main { padding: 0 32px; }
 .title-row {
-  height: 68px;
+  height: 58px;
   display: flex;
   align-items: center;
   gap: 34px;
@@ -101,7 +127,7 @@ main { padding: 0 32px; }
 }
 
 .promo-banner {
-  height: 230px;
+  height: 215px;
   margin: 0 0 38px;
   border-radius: 15px;
   border: 2px solid rgba(255,255,255,.08);
@@ -359,6 +385,29 @@ main { padding: 0 32px; }
     radial-gradient(circle at 40% 40%,#ffe3e8 0 8%,transparent 9%),
     linear-gradient(155deg,#f0af2d 0,#8ec6dd 38%,#d75b56 70%,#f3b1ae);
 }
+
+.portrait {
+  background-size: cover;
+  background-position: center;
+}
+.portrait-woman {
+  background-image:
+    linear-gradient(155deg, rgba(18,25,45,.05), rgba(18,25,45,.2)),
+    url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=88");
+}
+.portrait-woman::before { content:none; }
+.portrait-man {
+  background-image:
+    linear-gradient(155deg, rgba(18,25,45,.05), rgba(18,25,45,.35)),
+    url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=88");
+}
+.portrait-man::before { content:none; }
+.portrait-suit {
+  background-image:
+    linear-gradient(145deg, rgba(18,25,45,.05), rgba(18,25,45,.32)),
+    url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=88");
+}
+.portrait-suit::before { content:none; }
 .drawing {
   position:absolute;
   z-index:3;
