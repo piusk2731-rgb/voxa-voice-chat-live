@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
@@ -8,8 +8,89 @@
     <link rel="stylesheet" href="./styles.css?v=20261213" />
   </head>
   <body>
-    <main class="app">
-      <img class="reference-screen" src="./screenshot.jpg?v=20261213" alt="SaraChat room screen" />
+    <main class="phone-app">
+      <header class="topbar">
+        <div class="brand">SARA<span>CHAT</span></div>
+        <div class="top-actions">
+          <button class="icon-btn" data-panel="search" aria-label="Search">⌕</button>
+          <button class="icon-btn" id="createRoom" aria-label="Create room">＋</button>
+          <button class="icon-btn" data-panel="ranking" aria-label="Ranking">♛</button>
+        </div>
+      </header>
+
+      <nav class="room-tabs">
+        <span class="muted-tab">Related</span>
+        <button class="active-tab">Room</button>
+      </nav>
+
+      <section class="promo">
+        <div class="promo-title">Coin Seller</div>
+        <div class="promo-sub">Live Event</div>
+      </section>
+
+      <section class="filters">
+        <button class="filter active">★ Hot</button>
+        <button class="filter">BD</button>
+        <button class="filter">🇵🇰 Pakistan</button>
+        <button class="filter">🇮🇩 Indon</button>
+      </section>
+
+      <section class="categories">
+        <button class="active">All</button><button>Chat</button><button>Sing</button><button>Family</button><button>Friends</button>
+      </section>
+
+      <section class="room-grid" id="roomGrid"></section>
     </main>
+
+    <section class="voice-room" id="voiceRoom" aria-hidden="true">
+      <header class="room-top">
+        <button class="room-back" id="closeRoom" aria-label="Leave room">‹</button>
+        <div>
+          <small>LIVE ROOM</small>
+          <h1 id="roomTitle">Hesa</h1>
+        </div>
+        <button class="room-more" id="roomMenu" aria-label="Room menu">⋯</button>
+      </header>
+
+      <div class="room-stage">
+        <div class="host-badge">HOST</div>
+        <div class="seat-grid" id="seatGrid"></div>
+      </div>
+
+      <div class="room-info">
+        <button class="raise-btn" id="raiseHand">✋ <span>Raise hand</span></button>
+        <button class="gift-btn" id="openGift">🎁 <span>Gift</span></button>
+        <button class="chat-btn" id="openChat">💬 <span>Chat</span><i id="chatBadge" hidden>1</i></button>
+        <button class="room-share" id="shareRoom">↗ <span>Share</span></button>
+      </div>
+
+      <nav class="room-controls">
+        <button id="micControl" class="control mic-control"><span>🎙</span><small>Mute</small></button>
+        <button id="speakerControl" class="control"><span>🔊</span><small>Speaker</small></button>
+        <button id="roomSettings" class="control"><span>⚙</span><small>Settings</small></button>
+        <button id="leaveRoom" class="control leave"><span>☎</span><small>Leave</small></button>
+      </nav>
+    </section>
+
+    <aside class="sheet" id="sheet" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <header class="sheet-header">
+        <h2 id="sheetTitle">Menu</h2>
+        <button id="closeSheet" aria-label="Close">×</button>
+      </header>
+      <div class="sheet-body" id="sheetBody"></div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast"></div>
+
+    <nav class="bottom-nav">
+      <button class="active"><b>●</b><span>SaraChat</span></button>
+      <button><b>◉</b><span>Games</span></button>
+      <button><b>◆</b><span>Moments</span></button>
+      <button><b>▰</b><span>Messages</span><i id="messageBadge">1</i></button>
+      <button><b>●</b><span>Me</span></button>
+    </nav>
+
+    <script src="./app.js?v=20261213"></script>
   </body>
 </html>
