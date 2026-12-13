@@ -11,6 +11,13 @@ const sheet = document.querySelector("#sheet");
 const overlay = document.querySelector("#overlay");
 const toast = document.querySelector("#toast");
 const bottomNav = document.querySelector("#bottomNav");
+const authScreen = document.querySelector("#authScreen");
+const signupForm = document.querySelector("#signupForm");
+const musicPicker = document.querySelector("#musicPicker");
+const roomAudio = document.querySelector("#roomAudio");
+
+const savedAccount = JSON.parse(localStorage.getItem("sarachat-account") || "null");
+if (savedAccount) authScreen?.classList.add("hidden");
 
 let activeRoom = "Hesa";
 const seats = [
@@ -203,3 +210,126 @@ sheet.addEventListener("click", (event) => {
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" })[char]);
 }
+
+signupForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = document.querySelector("#signupName").value.trim();
+  const email = document.querySelector("#signupEmail").value.trim();
+  if (!name || !email) return;
+  const account = { name, email, id: String(Math.floor(100000 + Math.random() * 900000)) };
+  localStorage.setItem("sarachat-account", JSON.stringify(account));
+  applyAccount(account);
+  authScreen.classList.add("hidden");
+  showToast(`Welcome, ${name}`);
+});
+
+document.querySelector("#gmailButton").addEventListener("click", () => {
+  const emailInput = document.querySelector("#signupEmail");
+  emailInput.focus();
+  emailInput.click();
+  showToast("Choose or enter your Gmail account");
+});
+
+function applyAccount(account) {
+  const profileName = document.querySelector(".profile-hero h2");
+  const profileId = document.querySelector(".profile-hero p");
+  if (profileName) profileName.textContent = account.name;
+  if (profileId) profileId.textContent = `ID: ${account.id}`;
+  const profileSettings = document.querySelector(".profile-avatar");
+  if (profileSettings) profileSettings.title = account.email;
+}
+
+if (savedAccount) applyAccount(savedAccount);
+
+document.querySelector(".edit-profile")?.addEventListener("click", () => {
+  const account = JSON.parse(localStorage.getItem("sarachat-account") || "null") || { name:"Pius", email:"", id:"731421" };
+  openSheet("Edit Profile", `
+    <div class="settings-list">
+      <label>Display name<input id="profileNameInput" value="${escapeHtml(account.name)}" maxlength="30" /></label>
+      <label>Gmail<input type="email" value="${escapeHtml(account.email)}" autocomplete="email" /></label>
+      <button class="signup-button" id="saveProfile" style="margin-top:8px">Save changes</button>
+    </div>
+  `);
+  document.querySelector("#saveProfile").addEventListener("click", () => {
+    const name = document.querySelector("#profileNameInput").value.trim();
+    if (!name) return;
+    const updated = { ...account, name };
+    localStorage.setItem("sarachat-account", JSON.stringify(updated));
+    applyAccount(updated);
+    closeSheet();
+    showToast("Profile updated");
+  });
+});
+
+const discoverSearch = document.querySelector(".search-box input");
+const discoverItems = [...document.querySelectorAll(".discover-list article")];
+discoverSearch?.addEventListener("input", () => {
+  const query = discoverSearch.value.trim().toLowerCase();
+  discoverItems.forEach((item) => {
+    const name = item.querySelector("b").textContent.toLowerCase();
+    const id = (item.dataset.id || "").toLowerCase();
+    const text = item.querySelector("small").textContent.toLowerCase();
+    item.hidden = Boolean(query) && !name.includes(query) && !id.includes(query) && !text.includes(query);
+  });
+});
+
+document.querySelector(".add-moment")?.addEventListener("click", () => openSheet("Add moment", `
+  <div class="settings-list">
+    <label>Moment text<input id="momentText" placeholder="What's happening?" maxlength="120" /></label>
+    <button class="signup-button" id="publishMoment">Publish moment</button>
+  </div>
+`));
+
+sheet.addEventListener("click", (event) => {
+  if (event.target.id === "publishMoment") {
+    const text = document.querySelector("#momentText").value.trim();
+    if (!text) return;
+    const account = JSON.parse(localStorage.getItem("sarachat-account") || "null") || { name:"Pius" };
+    document.querySelector(".moment-list").insertAdjacentHTML("afterbegin", `
+      <article class="moment-card">
+        <header><div class="moment-avatar woman"></div><div><b>${escapeHtml(account.name)}</b><small>Just now</small></div></header>
+        <div class="moment-photo woman" style="height:180px;display:grid;place-items:center;font-size:18px;text-align:center;padding:20px">${escapeHtml(text)}</div>
+        <footer><button>♡ <span>0</span></button><button>💬 <span>0</span></button><button>↗</button></footer>
+      </article>
+    `);
+    closeSheet();
+    showToast("Moment published");
+  }
+});
+
+document.querySelector("#musicButton")?.addEventListener("click", () => openSheet("Room music", `
+  <div class="music-player" id="musicPlayer">
+    <button id="pickMusic" type="button">＋</button>
+    <div class="music-info"><b id="musicTitle">Choose a song</b><small id="musicStatus">Phone music library</small></div>
+  </div>
+  <input class="music-progress" id="musicProgress" type="range" min="0" max="100" value="0" />
+`));
+
+musicPicker.addEventListener("change", () => {
+  const file = musicPicker.files?.[0];
+  if (!file) return;
+  if (roomAudio.src) URL.revokeObjectURL(roomAudio.src);
+  roomAudio.src = URL.createObjectURL(file);
+  roomAudio.play().catch(() => showToast("Tap play to start the song"));
+  document.querySelector("#musicTitle").textContent = file.name.replace(/\.[^/.]+$/, "");
+  document.querySelector("#musicStatus").textContent = "Playing in this room";
+  document.querySelector("#musicPlayer").insertAdjacentHTML("beforeend", `<button id="toggleMusic" type="button">Ⅱ</button>`);
+});
+
+sheet.addEventListener("click", (event) => {
+  if (event.target.closest("#pickMusic")) musicPicker.click();
+  if (event.target.closest("#toggleMusic")) {
+    if (roomAudio.paused) roomAudio.play();
+    else roomAudio.pause();
+  }
+});
+
+roomAudio.addEventListener("timeupdate", () => {
+  const progress = document.querySelector("#musicProgress");
+  if (progress && roomAudio.duration) progress.value = String((roomAudio.currentTime / roomAudio.duration) * 100);
+});
+document.addEventListener("input", (event) => {
+  if (event.target.id === "musicProgress" && roomAudio.duration) {
+    roomAudio.currentTime = (Number(event.target.value) / 100) * roomAudio.duration;
+  }
+});
