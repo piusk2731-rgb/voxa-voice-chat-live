@@ -2,6 +2,7 @@ const pages = {
   home: document.querySelector("#homePage"),
   discover: document.querySelector("#discoverPage"),
   moments: document.querySelector("#momentsPage"),
+  messages: document.querySelector("#messagesPage"),
   profile: document.querySelector("#profilePage")
 };
 
@@ -49,6 +50,10 @@ function showPage(name) {
 document.querySelectorAll("[data-page]").forEach((button) => {
   button.addEventListener("click", () => {
     const page = button.dataset.page;
+    if (page === "discover") {
+      showPage("discover");
+      return;
+    }
     if (page === "games") {
       openSheet("Games", `<div class="menu-list"><button>Spin Wheel</button><button>Lucky Number</button><button>Coin Seller</button></div>`);
       return;
@@ -319,6 +324,28 @@ document.querySelector("#profilePrivacy")?.addEventListener("click", () => openS
   </div>
 `));
 document.querySelector("#profileBlocked")?.addEventListener("click", () => openSheet("Blocked Users", `<div class="menu-list"><button>No blocked users</button></div>`));
+document.querySelector("#profileHistory")?.addEventListener("click", () => openSheet("History", `
+  <div class="history-list">
+    <article><span>🎙</span><div><b>Hesa Room</b><small>Voice room · 42 min ago</small></div></article>
+    <article><span>🎁</span><div><b>Gift Sent</b><small>Diamond · 2 hours ago</small></div></article>
+    <article><span>👑</span><div><b>Level Reward</b><small>Level 5 · Yesterday</small></div></article>
+  </div>
+`));
+document.querySelector("#profileMedals")?.addEventListener("click", () => openSheet("Medals & Badges", `
+  <div class="badge-grid">
+    <article><span>🏅</span><b>Active Host</b></article>
+    <article><span>⭐</span><b>Top Star</b></article>
+    <article><span>👑</span><b>Room King</b></article>
+    <article><span>💎</span><b>VIP</b></article>
+  </div>
+`));
+document.querySelector("#profileCS")?.addEventListener("click", () => openSheet("Customer Service", `
+  <div class="menu-list">
+    <button data-action="chat-cs">Chat with support</button>
+    <button data-action="report-cs">Report a problem</button>
+    <button data-action="faq-cs">FAQ & account help</button>
+  </div>
+`));
 document.querySelector("#profileLogout")?.addEventListener("click", () => {
   localStorage.removeItem("sarachat-account");
   closeSheet();
@@ -336,6 +363,49 @@ document.querySelector(".profile-settings")?.addEventListener("click", () => ope
     <button class="signup-button" id="openPrivacyFromSettings">Privacy & Security</button>
   </div>
 `));
+
+const messageSearch = document.querySelector("#messageSearch");
+messageSearch?.addEventListener("input", () => {
+  const query = messageSearch.value.trim().toLowerCase();
+  document.querySelectorAll("#conversationList article").forEach((conversation) => {
+    conversation.hidden = Boolean(query) && !conversation.textContent.toLower().includes(query);
+  });
+});
+
+document.querySelectorAll("#conversationList article").forEach((conversation) => {
+  conversation.addEventListener("click", () => openPrivateChat(conversation.dataset.person, conversation.dataset.avatar));
+});
+
+document.querySelector("#newMessage")?.addEventListener("click", () => openSheet("New message", `
+  <div class="new-chat-list">
+    ${[
+      ["Hesa","woman"],
+      ["Salman Khan","man"],
+      ["Manager","suit"]
+    ].map(([name,type]) => `<button data-private-name="${name}" data-private-avatar="${type}"><span class="conversation-avatar ${type}"></span><b>${name}</b></button>`).join("")}
+  </div>
+`));
+
+function openPrivateChat(name, type) {
+  openSheet(name, `
+    <div class="private-chat" id="privateChat">
+      <div class="chat-message"><b>${escapeHtml(name)}</b><span>Hi! How are you?</span></div>
+    </div>
+    <form class="chat-form" id="privateChatForm">
+      <input id="privateChatInput" maxlength="120" placeholder="Type a message..." />
+      <button type="submit">➤</button>
+    </form>
+  `);
+  setTimeout(() => document.querySelector("#privateChatInput")?.focus(), 100);
+  document.querySelector("#privateChatForm")?.addEventListener("submit", (event) => {
+    event.preventEvent?.();
+    event.preventDefault();
+    const input = document.querySelector("#privateChatInput");
+    if (!input.value.trim()) return;
+    document.querySelector("#privateChat").insertAdjacentHTML("beforeend", `<div class="chat-message mine"><b>You</b><span>${escapeHtml(input.value.trim())}</span></div>`);
+    input.value = "";
+  });
+}
 
 document.querySelectorAll(".moment-card footer button").forEach((button) => {
   button.addEventListener("click", () => {
@@ -438,6 +508,19 @@ sheet.addEventListener("click", (event) => {
   if (roomButton) {
     closeSheet();
     openRoom(roomButton.dataset.room);
+  }
+  const privateButton = event.target.closest("[data-private-name]");
+  if (privateButton) {
+    openPrivateChat(privateButton.dataset.privateName, privateButton.dataset.privateAvatar);
+  }
+  const csAction = event.target.closest("[data-action]");
+  if (csAction?.dataset.action?.startsWith("chat-cs")) {
+    openPrivateChat("Customer Service", "woman");
+  } else if (csAction?.dataset.action === "report-cs") {
+    closeSheet();
+    showToast("Report form opened");
+  } else if (csAction?.dataset.action === "faq-cs") {
+    openSheet("FAQ", `<div class="menu-list"><button>How to change profile?</button><button>How to join rooms?</button><button>How to send gifts?</button></div>`);
   }
 });
 

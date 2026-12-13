@@ -43,6 +43,29 @@
         </div>
       </section>
 
+      <section class="page messages-page" id="messagesPage">
+        <header class="page-header"><button class="back-button" data-home>‹</button><h1>Messages</h1><button class="add-moment" id="newMessage">＋</button></header>
+        <div class="message-search"><span>⌕</span><input id="messageSearch" placeholder="Search conversations" /></div>
+        <div class="conversation-list" id="conversationList">
+          <article data-person="Hesa" data-avatar="woman">
+            <div class="conversation-avatar woman"></div>
+            <div><b>Hesa</b><small>Room chat: See you tonight!</small></div>
+            <time>2m</time>
+            <i>2</i>
+          </article>
+          <article data-person="Salman Khan" data-avatar="man">
+            <div class="conversation-avatar man"></div>
+            <div><b>Salman Khan</b><small>Thank you for the gift 🎁</small></div>
+            <time>18m</time>
+          </article>
+          <article data-person="Manager" data-avatar="suit">
+            <div class="conversation-avatar suit"></div>
+            <div><b>Manager</b><small>Welcome to the family room</small></div>
+            <time>1h</time>
+          </article>
+        </div>
+      </section>
+
       <section class="page profile-page" id="profilePage">
         <header class="profile-header">
           <button class="back-button" data-home>‹</button>
@@ -59,6 +82,9 @@
           <button class="edit-profile">Edit Profile</button>
           <div class="profile-menu">
             <button id="profileWallet"><span>🪙</span><b>Wallet & Coins</b><i>›</i></button>
+            <button id="profileHistory"><span>◷</span><b>History</b><i>›</i></button>
+            <button id="profileMedals"><span>🏅</span><b>Medals & Badges</b><i>›</i></button>
+            <button id="profileCS"><span>CS</span><b>Customer Service</b><i>›</i></button>
             <button id="profileMoments"><span>◆</span><b>My Moments</b><i>›</i></button>
             <button id="profileRooms"><span>▥</span><b>My Rooms</b><i>›</i></button>
             <button id="profilePrivacy"><span>🔒</span><b>Privacy & Security</b><i>›</i></button>
@@ -97,7 +123,7 @@
         <button class="active" data-page="home"><span class="nav-icon chat">●</span><strong>SaraChat</strong></button>
         <button data-page="games"><span class="nav-icon game">◉</span><strong>Games</strong></button>
         <button data-page="moments"><span class="nav-icon moments">◆</span><strong>Moments</strong></button>
-        <button data-page="discover"><span class="nav-icon messages">▰</span><strong>Discover</strong></button>
+        <button data-page="messages"><span class="nav-icon messages">▰</span><strong>Messages</strong></button>
         <button data-page="profile"><span class="nav-icon profile">●</span><strong>Me</strong></button>
       </nav>
 
